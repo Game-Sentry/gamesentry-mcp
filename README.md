@@ -44,6 +44,8 @@ Transport: Streamable HTTP. No key, no account.
 <your-cli> mcp add --transport http gamesentry-public https://api.gamesentry.gg/v1/public/mcp
 ```
 
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=gg.gamesentry) as `gg.gamesentry/public` (see [`server.json`](server.json)).
+
 Discovery: the server card is at [`https://gamesentry.gg/.well-known/mcp/server-card.json`](https://gamesentry.gg/.well-known/mcp/server-card.json) and a summary for language models at [`https://gamesentry.gg/llms.txt`](https://gamesentry.gg/llms.txt).
 
 ### Tools

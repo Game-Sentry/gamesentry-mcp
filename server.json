@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "gg.gamesentry/public",
+  "title": "GameSentry public data",
+  "description": "Live game servers, wipes and public leaderboards for Rust and 60+ games. Read-only, no account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/Game-Sentry/gamesentry-mcp",
+  "repository": {
+    "url": "https://github.com/Game-Sentry/gamesentry-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.gamesentry.gg/v1/public/mcp"
+    }
+  ]
+}
