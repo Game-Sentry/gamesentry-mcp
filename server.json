@@ -3,7 +3,23 @@
   "name": "gg.gamesentry/public",
   "title": "GameSentry public data",
   "description": "Live game servers, wipes and public leaderboards for Rust and 60+ games. Read-only, no account.",
-  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://gamesentry.gg/assets/brand/app-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://gamesentry.gg/assets/brand/app-icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "version": "1.0.1",
   "websiteUrl": "https://github.com/Game-Sentry/gamesentry-mcp",
   "repository": {
     "url": "https://github.com/Game-Sentry/gamesentry-mcp",
