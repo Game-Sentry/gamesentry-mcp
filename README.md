@@ -1,3 +1,5 @@
+<p align="center"><a href="https://gamesentry.gg"><img src=".github/banner.jpg" alt="GameSentry" width="100%"></a></p>
+
 # GameSentry MCP and public API
 
 Connect your AI app to [GameSentry](https://gamesentry.gg): live game servers, wipes, public leaderboards and, with sign-in, your own community's players, bans and servers.

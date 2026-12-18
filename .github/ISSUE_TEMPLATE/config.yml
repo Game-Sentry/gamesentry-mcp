@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and support (Discord)
+    url: https://discord.gamesentry.gg
+    about: Questions about GameSentry, your servers or your account
+  - name: Setup guide for your organization
+    url: https://gamesentry.gg/docs/integrations/ai-apps-mcp
+    about: Connect your AI app to your own organization

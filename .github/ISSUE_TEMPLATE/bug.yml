@@ -1,0 +1,18 @@
+name: Bug
+description: The MCP server or the public API answers wrong, fails or is missing something
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: where
+    attributes: {label: Where, options: ["Public MCP server", "Organization MCP server", "Public REST API", "This guide"]}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: What you sent, what you got and what you expected}
+    validations: {required: true}
+  - type: input
+    id: app
+    attributes: {label: AI app or client, description: "Which app or library, and its version"}
+  - type: textarea
+    id: evidence
+    attributes: {label: Evidence, description: "Request, response or error text. Never paste tokens or API keys."}

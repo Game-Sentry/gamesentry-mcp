@@ -1,0 +1,11 @@
+name: Idea
+description: A tool, field or endpoint you would like
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: What you want to do, description: The question you want your AI app or script to answer}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: What would help}
