@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gamesentry-public": {
+      "type": "http",
+      "url": "https://api.gamesentry.gg/v1/public/mcp"
+    }
+  }
+}
