@@ -2,6 +2,8 @@
 
 # GameSentry MCP and public API
 
+[![mcptry](https://mcptry.com/badge/gg.gamesentry/public)](https://mcptry.com/servers/gg.gamesentry/public)
+
 Connect your AI app to [GameSentry](https://gamesentry.gg): live game servers, wipes, public leaderboards and, with sign-in, your own community's players, bans and servers.
 
 GameSentry runs two [Model Context Protocol](https://modelcontextprotocol.io) servers:
