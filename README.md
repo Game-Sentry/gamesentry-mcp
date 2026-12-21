@@ -62,9 +62,9 @@ Discovery: the server card is at [`https://gamesentry.gg/.well-known/mcp/server-
 
 ### Things to ask
 
-- "Which EU Rust servers with a trio limit wiped today? Sort by players."
-- "Find 2x Rust servers that wipe on Thursday and compare their player counts."
-- "Show the current wipe leaderboard for the busiest server on that list."
+- "Of the 50 busiest Rust servers, which ones in Germany or the UK wiped in the last two days?"
+- "Find Rust servers with 2x in the name and compare their player counts and last wipes."
+- "Show the current wipe leaderboard for <server name>." (only servers whose owners made it public have one)
 - "Which games does GameSentry support with a live map?"
 - "Is GameSentry up right now?"
 
