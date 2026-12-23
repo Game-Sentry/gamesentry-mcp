@@ -10,8 +10,8 @@ GameSentry runs two [Model Context Protocol](https://modelcontextprotocol.io) se
 
 | Server | Address | Sign-in | What it can do |
 |---|---|---|---|
-| **Public data** | `https://api.gamesentry.gg/v1/public/mcp` | None | Search the public server browser (25,000+ Rust servers alone, 60+ games), read a server's public profile and leaderboard, list games, check platform status. Read-only. |
-| **Your organization** | Shown in the panel under **Settings › AI apps** | Sign-in or personal token | Look up players, bans, reports, wipes and server activity, and propose changes (bans, messages, notes, automation). Every change waits for your yes in GameSentry. |
+| **Public data** | `https://api.gamesentry.gg/v1/public/mcp` | None | Search the public server browser (25,000+ Rust servers alone, 60+ games), read a server's public profile, wipes and leaderboard, list games, check platform status. Read-only. |
+| **Your organization** | Shown in the panel under **Settings › AI apps** | Sign-in or personal token | Look up players, bans, reports, wipes and server activity, and propose changes (bans, messages, notes, automation). Changes wait for your yes in GameSentry. |
 
 This repository holds setup steps and examples. The servers themselves run on GameSentry; there is nothing to install.
 
@@ -54,9 +54,10 @@ Discovery: the server card is at [`https://gamesentry.gg/.well-known/mcp/server-
 
 | Tool | What it returns |
 |---|---|
-| `browse_servers` | Servers from the public browser. Filter by `game` slug, `search` by name, sort by `players`, `score` or `name`, page through results. |
+| `browse_servers` | Servers from the public browser. Filter by `game`, `region`, `country` or `publicLeaderboard`, `search` by name, sort by `players`, `score` or `name`, page through results. Each server comes with the `url` of its page on GameSentry. |
 | `get_public_server` | One server's public profile, by the id `browse_servers` returns. |
-| `get_server_leaderboard` | A server's public leaderboard (current wipe or lifetime), when the owner made it public. |
+| `get_server_wipes` | When a server last wiped, its next expected wipe and its recent wipes. It says if the next one comes from the owner's schedule, from the monthly Rust update, or is only an estimate. |
+| `get_server_leaderboard` | A server's public leaderboards (current wipe or lifetime), when the owner made them public. Pick one with `group`, rank by another column with `board`, or `search` for a player. |
 | `list_games` | Supported games, their slugs and what GameSentry can do for each. |
 | `platform_status` | Whether GameSentry's public API is operational, degraded or unavailable. |
 
@@ -64,6 +65,7 @@ Discovery: the server card is at [`https://gamesentry.gg/.well-known/mcp/server-
 
 - "Of the 50 busiest Rust servers, which ones in Germany or the UK wiped in the last two days?"
 - "Find Rust servers with 2x in the name and compare their player counts and last wipes."
+- "When does <server name> wipe next, and is that date sure?"
 - "Show the current wipe leaderboard for <server name>." (only servers whose owners made it public have one)
 - "Which games does GameSentry support with a live map?"
 - "Is GameSentry up right now?"
@@ -75,7 +77,8 @@ Server names and descriptions are written by server owners and players. The serv
 For server owners and staff. It acts as you, in the organization you pick, with your role's permissions.
 
 - **Look things up freely:** players, sessions, bans, reports, appeals, wipes, server activity, report cards.
-- **Changes always ask first:** bans, kicks, messages, notes, tags, automation rules. GameSentry shows you exactly what will run and runs it only after your yes, in your AI app or under **Approvals** in the panel. The AI app can never approve its own changes.
+- **Changes ask first:** bans, kicks, messages, notes, tags, automation rules. GameSentry shows you exactly what will run and runs it only after your yes, in your AI app or under **Approvals** in the panel. The AI app can never approve its own changes.
+- **Trust for small changes, if you want it:** you can let an app add notes, tag players or send chat messages without asking, for 1 hour, 24 hours or 7 days. Bans, kicks, console commands and server settings always ask.
 - **Never exposed:** player IP addresses and secrets.
 
 Set it up in the panel under **Settings › AI apps › Use in your AI app**, which shows the exact steps for your app. Full guide: [Use GameSentry in your AI app](https://gamesentry.gg/docs/integrations/ai-apps-mcp). Needs a plan with API access.
@@ -86,10 +89,10 @@ The same public data is available over plain HTTPS, no key needed:
 
 | Endpoint | Returns |
 |---|---|
-| `GET /v1/public/servers/browse?game=rust&pageSize=25` | Server list |
+| `GET /v1/public/servers/browse?game=rust&region=EU&pageSize=25` | Server list. Also takes `country`, `search`, `publicLeaderboard`, `sortBy`, `sortDir` and `page` |
 | `GET /v1/public/servers/{id}` | One server's public profile |
-| `GET /v1/public/servers/{id}/leaderboard` | Public leaderboard |
-| `GET /v1/public/servers/{id}/wipes` | Wipe history |
+| `GET /v1/public/servers/{id}/leaderboard` | Public leaderboard. You can also call it from a browser, on your own website |
+| `GET /v1/public/servers/{id}/wipes` | Last wipe, next expected wipe and wipe history |
 | `GET /v1/public/games` | Supported games |
 | `GET /v1/public/status` | Platform status |
 
